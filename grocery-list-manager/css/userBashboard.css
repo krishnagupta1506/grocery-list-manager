@@ -1,0 +1,56 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 70%;
+    margin: 0 auto;
+    height: 100vh;
+    border: 2px solid;
+    text-align: center;
+    font-family: sans-serif;
+
+}
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    /* margin-top: 10px; */
+    padding: 20px;
+    background: linear-gradient(to right, #6dd5ed, #6dd5ed);
+
+}
+
+.navbar .nav-right a, .navbar .nav-right select{
+    margin: 10px;
+    color: #003366;
+    font-size: 25px;
+    text-decoration: none;
+}
+.navbar .nav-left h1{
+    color: #003366;
+}
+
+.list-operations{
+    margin-top: 50px;
+}
+.list-operations input,.list-operations select,input,button,select{
+    padding: 10px;
+    width: fit-content;
+    font-size: 20px;
+    margin: 10px;
+}
+.list-operations button{
+    padding: 10px;
+    margin: 0 10px;
+    font-size: 20px;
+}
+
+
+
+/* ///////// */
+
+
+

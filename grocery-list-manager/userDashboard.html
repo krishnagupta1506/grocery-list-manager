@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/userBashboard.css">
+</head>
+
+
+<body>
+
+  <header>
+    <div class="navbar">
+
+      <div class="nav-left"><h1>Your shopping lists</h1></div>
+      <div class="nav-right">
+        <a href="pantry.html" target="_blank">Pentry</a>
+        <a href="">Recipe</a>
+        <select id="">
+          <option value=""><span id="username"></span></option>
+          <option value="">User Profile</option>
+          <option value="">Settings</option>
+        </select>
+       <button id="logout-user">Logout</button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- Dashboard Content -->
+  <div class="dashboard">
+    <h2>Smart Grocery List</h2>
+    <div class="list-creation">
+      <!-- Item Name -->
+      <input type="text" id="itemName" placeholder="Enter item name" />
+
+      <!-- Item Quantity -->
+      <input type="number" id="itemQty" placeholder="Enter quantity" min="1" />
+
+      <!-- Item Price per unit -->
+      <input type="number" id="itemPrice" placeholder="Enter price per item" min="0" step="0.01" />
+
+      <!-- Item Type -->
+      <select id="itemType">
+        <option value="produce">Produce</option>
+        <option value="dairy">Dairy</option>
+        <option value="bakery">Bakery</option>
+        <option value="meat">Meat</option>
+        <option value="canned">Canned</option>
+      </select>
+
+      <!-- Add Grocery Item Button -->
+      <button onclick="addItem()">Add Grocery</button>
+    </div>
+
+    <div id="groceryList">
+      <!-- Display list items here -->
+    </div>
+  </div>
+
+
+
+  
+
+  
+
+
+
+
+
+
+
+  <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+    <script src="app.js" type="module"></script>
+  <script src="firebase.js" type="module"></script> 
+  <script src="userDashboard.js"></script>
+</body>
+</html>
+
+<script>
+  // Store for the categorized items
+let groceryItems = {
+  produce: [],
+  dairy: [],
+  bakery: [],
+  meat: [],
+  canned: []
+};
+
+// Function to add an item to the list
+function addItem() {
+  const itemName = document.getElementById("itemName").value.trim();
+  const itemQty = document.getElementById("itemQty").value.trim();
+  const itemPrice = document.getElementById("itemPrice").value.trim();
+  const itemType = document.getElementById("itemType").value;
+
+  if (itemName && itemQty && itemPrice) {
+    const item = {
+      name: itemName,
+      quantity: parseInt(itemQty),
+      price: parseFloat(itemPrice),
+      type: itemType,
+      total: (parseInt(itemQty) * parseFloat(itemPrice)).toFixed(2) // Calculate total price for item
+    };
+
+    // Add the item to the respective category
+    groceryItems[itemType].push(item);
+
+    // Update the list
+    updateGroceryList();
+
+    // Clear the input fields
+    document.getElementById("itemName").value = '';
+    document.getElementById("itemQty").value = '';
+    document.getElementById("itemPrice").value = '';
+  } else {
+    alert("Please fill in all fields");
+  }
+}
+
+// Function to update the displayed grocery list
+function updateGroceryList() {
+  const groceryList = document.getElementById("groceryList");
+  groceryList.innerHTML = ''; // Clear current list
+
+  // Loop through each category and display items
+  for (const category in groceryItems) {
+    if (groceryItems[category].length > 0) {
+      const categorySection = document.createElement('div');
+      categorySection.classList.add('category');
+
+      const categoryTitle = document.createElement('h3');
+      categoryTitle.innerText = capitalizeFirstLetter(category);
+
+      const categoryList = document.createElement('ul');
+      groceryItems[category].forEach(item => {
+        const itemList = document.createElement('li');
+        itemList.innerHTML = `
+          <strong>${item.name}</strong> 
+          - Quantity: ${item.quantity} 
+          - $${item.price} per item 
+          - Total: $${item.total}
+        `;
+        categoryList.appendChild(itemList);
+      });
+
+      categorySection.appendChild(categoryTitle);
+      categorySection.appendChild(categoryList);
+
+      groceryList.appendChild(categorySection);
+    }
+  }
+}
+
+// Function to capitalize the first letter of a string
+function capitalizeFirstLetter(string) {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+
+</script>
